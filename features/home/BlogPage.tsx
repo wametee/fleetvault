@@ -1,5 +1,6 @@
 import MarketingPageHero from "@/components/marketing/MarketingPageHero";
 import BlogPostCard from "@/components/marketing/BlogPostCard";
+import { blogApiLoadFailureMessage } from "@/lib/apiOrigin";
 import { fetchAllPublishedPosts } from "@/lib/contentApi";
 import { APP_NAME } from "@/lib/constants";
 import { MARKETING_CONTAINER } from "@/lib/marketingLayout";
@@ -32,7 +33,7 @@ export default async function BlogPage() {
             <div className="mx-auto max-w-xl rounded-2xl border border-gray-200 bg-white p-10 text-center shadow-sm">
               <p className="text-gray-700">
                 {apiUnavailable
-                  ? "We could not reach the blog API. Start the backend on port 8000 and refresh this page."
+                  ? blogApiLoadFailureMessage()
                   : "No published posts yet. Check back soon."}
               </p>
             </div>

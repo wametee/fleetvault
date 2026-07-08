@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BlogPostCard from "@/components/marketing/BlogPostCard";
 import MarketingSection from "@/components/marketing/MarketingSection";
+import { blogApiLoadFailureMessage } from "@/lib/apiOrigin";
 import { fetchPublishedPosts } from "@/lib/contentApi";
 import { AppRoutesPaths } from "@/route/paths";
 
@@ -30,7 +31,7 @@ export default async function BlogPreview() {
         <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
           <p className="text-gray-700">
             {apiUnavailable
-              ? "Blog posts could not be loaded. Make sure the API is running on port 8000, then refresh."
+              ? blogApiLoadFailureMessage()
               : "New articles will appear here once they are published."}
           </p>
           <Link

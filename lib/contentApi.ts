@@ -6,9 +6,12 @@ const contentBase = `${getApiOrigin()}/content/api`;
 
 export const contentAdminApi = createFleetApiClient(contentBase);
 
+/** Render free tier can exceed 8s on cold start. */
+const PUBLIC_CONTENT_TIMEOUT_MS = 30_000;
+
 const publicClient = axios.create({
   baseURL: contentBase.replace(/\/$/, ""),
-  timeout: 8000,
+  timeout: PUBLIC_CONTENT_TIMEOUT_MS,
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json; version=1.0",
